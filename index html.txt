@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIM-PILKADES Desa Pancur | Kec. Mayong, Kab. Jepara</title>
+  <!-- Tailwind CSS untuk Styling Modern & Responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons untuk Ikon Profesional -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Toast Notification (Pengganti Alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-lg flex items-center gap-3 border border-slate-700">
+      <i id="toast-icon" data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+      <span id="toast-message" class="text-sm font-medium">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- ==================== LAYAR LOGIN (ADMIN & KOORDINATOR) ==================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 px-4 py-8">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-emerald-800/20">
+      <div class="bg-emerald-900 p-6 text-center text-white relative overflow-hidden">
+        <div class="w-14 h-14 bg-emerald-500/20 border border-emerald-400/30 rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="shield-check" class="w-8 h-8 text-emerald-300"></i>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight">SIM-PILKADES</h1>
+        <p id="login-subtitle" class="text-xs text-emerald-200 mt-1 font-medium">Desa Pancur, Kec. Mayong, Kab. Jepara</p>
+        <div id="login-wilayah-badge" class="mt-2 inline-block px-2.5 py-0.5 bg-emerald-950/60 rounded-full text-[11px] text-emerald-300 border border-emerald-700/50">
+          Cakupan Wilayah: 10 RW &bull; 52 RT
+        </div>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="p-6 sm:p-8 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Peran Akses</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="login-role" value="Admin" checked class="peer sr-only" onchange="fillDemoHint('Admin')">
+              <div class="p-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 text-xs font-semibold text-slate-600 transition flex items-center justify-center gap-1.5">
+                <i data-lucide="crown" class="w-3.5 h-3.5"></i> Admin Pusat
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="login-role" value="Koordinator" class="peer sr-only" onchange="fillDemoHint('Koordinator')">
+              <div class="p-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 text-xs font-semibold text-slate-600 transition flex items-center justify-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5"></i> Koordinator
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Username / ID Tim</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="login-username" required placeholder="Masukkan username..." value="admin"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">PIN / Kata Sandi</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="login-pin" required placeholder="••••••" value="123456"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+          </div>
+        </div>
+
+        <div id="demo-hint" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600">
+          <span class="font-bold text-slate-700">Info Login Default:</span><br>
+          Admin: <code class="text-emerald-700 font-bold">admin</code> / PIN: <code class="text-emerald-700 font-bold">123456</code><br>
+          Koordinator: <code class="text-emerald-700 font-bold">koor</code> / PIN: <code class="text-emerald-700 font-bold">654321</code>
+        </div>
+
+        <button type="submit" id="btn-login" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Sistem
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA (TERSEMBUNYI SEBELUM LOGIN) ==================== -->
+  <div id="app-wrapper" class="hidden">
+
+    <!-- Navbar / Header -->
+    <header class="bg-emerald-900 text-white sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center gap-3">
+            <div class="bg-emerald-500/20 p-2 rounded-lg border border-emerald-400/30">
+              <i data-lucide="vote" class="w-6 h-6 text-emerald-300"></i>
+            </div>
+            <div>
+              <h1 id="header-title" class="font-bold text-base sm:text-lg tracking-tight leading-none">SIM-PILKADES PANCUR</h1>
+              <p id="header-subtitle" class="text-[11px] sm:text-xs text-emerald-200 mt-0.5">Kec. Mayong, Kab. Jepara (10 RW / 52 RT)</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Status Koneksi GAS -->
+            <div class="hidden md:flex items-center gap-2 bg-emerald-950/60 px-3 py-1.5 rounded-full border border-emerald-700/50 text-xs">
+              <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="status-text" class="text-emerald-100 font-medium">Mode Simulasi</span>
+            </div>
+
+            <!-- Info User Aktif & Tombol Logout -->
+            <div class="flex items-center gap-2 bg-emerald-800/80 pl-3 pr-1.5 py-1 rounded-full border border-emerald-600/50">
+              <div class="text-right">
+                <div id="user-display-name" class="text-xs font-bold leading-none">Admin</div>
+                <div id="user-display-role" class="text-[10px] text-emerald-300 leading-tight">Administrator</div>
+              </div>
+              <button onclick="handleLogout()" title="Keluar / Ganti Akun" class="p-1.5 bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white rounded-full transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="bg-emerald-800/80 border-t border-emerald-700/50 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2 py-2">
+          <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm transition shrink-0">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+          </button>
+          <button onclick="switchTab('input')" id="tab-input" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-700/50 transition shrink-0">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Input Dukungan
+          </button>
+          <button onclick="switchTab('data')" id="tab-data" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-700/50 transition shrink-0">
+            <i data-lucide="users" class="w-4 h-4"></i> Data Pemilih
+          </button>
+          <button onclick="switchTab('settings')" id="tab-settings" class="admin-only nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-emerald-700/50 transition shrink-0">
+            <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="view-dashboard" class="space-y-6">
+        <!-- Top KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Total Terdata -->
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Warga Terdata</p>
+                <h3 id="stat-total" class="text-3xl font-extrabold text-slate-800 mt-1">0</h3>
+              </div>
+              <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p id="stat-wilayah-label" class="text-xs text-slate-500 mt-3 flex items-center gap-1">
+              <span class="text-blue-600 font-semibold">Desa Pancur:</span> 52 RT / 10 RW
+            </p>
+          </div>
+
+          <!-- Suara Pasti (Aman) -->
+          <div class="glass-card p-5 rounded-2xl shadow-sm border-l-4 border-l-emerald-500">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Suara Pasti (Aman)</p>
+                <h3 id="stat-pasti" class="text-3xl font-extrabold text-emerald-700 mt-1">0</h3>
+              </div>
+              <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">
+              Persentase: <span id="stat-pasti-pct" class="font-bold text-emerald-700">0%</span> dari terdata
+            </p>
+          </div>
+
+          <!-- Ragu-Ragu / Swing -->
+          <div class="glass-card p-5 rounded-2xl shadow-sm border-l-4 border-l-amber-500">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Ragu-Ragu (Garap)</p>
+                <h3 id="stat-ragu" class="text-3xl font-extrabold text-amber-600 mt-1">0</h3>
+              </div>
+              <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
+                <i data-lucide="help-circle" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">
+              Prioritas pendekatan koordinator RT
+            </p>
+          </div>
+
+          <!-- Koordinator Aktif -->
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Koordinator Aktif</p>
+                <h3 id="stat-relawan" class="text-3xl font-extrabold text-slate-800 mt-1">0</h3>
+              </div>
+              <div class="p-2.5 bg-purple-50 text-purple-600 rounded-xl">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">
+              Tersebar di 10 RW Desa Pancur
+            </p>
+          </div>
+        </div>
+
+        <!-- Rekap Per RW (RW 01 - RW 10) & Progress Target -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Sebaran Per RW -->
+          <div class="lg:col-span-2 glass-card p-6 rounded-2xl shadow-sm">
+            <div class="flex justify-between items-center mb-5">
+              <div>
+                <h2 id="rw-map-title" class="text-base font-bold text-slate-800">Peta Kekuatan Per RW (Desa Pancur)</h2>
+                <p id="rw-map-subtitle" class="text-xs text-slate-500">Rekapitulasi suara pasti vs ragu-ragu dari RW 01 hingga RW 10</p>
+              </div>
+              <button onclick="renderDashboard()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Segarkan
+              </button>
+            </div>
+            
+            <div id="rw-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+
+          <!-- Ringkasan Strategi / Catatan Tim -->
+          <div class="glass-card p-6 rounded-2xl shadow-sm flex flex-col justify-between bg-gradient-to-br from-emerald-900 to-slate-900 text-white">
+            <div>
+              <span id="strategy-badge" class="inline-block px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-md text-xs font-semibold mb-3">
+                Target Pemenangan Desa Pancur
+              </span>
+              <h2 id="strategy-heading" class="text-xl font-bold leading-snug">Kawal 52 RT di 10 RW Desa Pancur</h2>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Pastikan setiap koordinator RW dan RT memverifikasi ulang status pemilih kategori "Ragu-Ragu" maksimal H-7 sebelum pemungutan suara.
+              </p>
+              
+              <div class="mt-6 space-y-3">
+                <div class="bg-white/10 p-3.5 rounded-xl border border-white/10">
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-300">Progress Terhadap Total DPT</span>
+                    <span id="target-pct-label" class="font-bold text-emerald-300">0%</span>
+                  </div>
+                  <div class="w-full bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                    <div id="target-progress-bar" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                  <p id="dpt-info-label" class="text-[11px] text-slate-400 mt-2">Total DPT Terdaftar: 6.500 Pemilih</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span id="strategy-footer-desa">Desa Pancur &bull; Mayong</span>
+              <button onclick="switchTab('input')" class="text-emerald-300 hover:text-emerald-200 font-semibold flex items-center gap-1">
+                + Input Warga <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: INPUT DATA PEMILIH ==================== -->
+      <section id="view-input" class="hidden max-w-2xl mx-auto">
+        <div class="glass-card p-6 sm:p-8 rounded-2xl shadow-sm">
+          <div class="mb-6">
+            <h2 id="input-form-title" class="text-xl font-bold text-slate-800">Formulir Pendataan Warga Desa Pancur</h2>
+            <p id="input-form-subtitle" class="text-xs text-slate-500 mt-1">Pilih RW (01-10) dan RT (01-52) sesuai domisili pemilih.</p>
+          </div>
+
+          <form id="voter-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Warga *</label>
+                <input type="text" id="input-nama" required placeholder="Contoh: Ahmad Fauzi"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIK / No. HP (Opsional)</label>
+                <input type="text" id="input-kontak" placeholder="0812xxxx atau 3320xxxx"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Desa</label>
+                <input type="text" id="input-desa" value="Desa Pancur" readonly
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 text-sm font-medium outline-none">
+              </div>
+              <div>
+                <label id="label-input-rw" class="block text-xs font-semibold text-slate-700 mb-1.5">RW (01 - 10) *</label>
+                <select id="input-rw" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+                  <!-- Diisi otomatis via JS -->
+                </select>
+              </div>
+              <div>
+                <label id="label-input-rt" class="block text-xs font-semibold text-slate-700 mb-1.5">RT (01 - 52) *</label>
+                <select id="input-rt" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+                  <!-- Diisi otomatis via JS -->
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status Dukungan *</label>
+                <select id="input-status" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+                  <option value="Pasti">?? Pasti Memilih (Aman)</option>
+                  <option value="Ragu-ragu">?? Ragu-ragu (Perlu Pendekatan)</option>
+                  <option value="Lawan">?? Pendukung Kandidat Lain</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Koordinator / Relawan *</label>
+                <input type="text" id="input-relawan" required placeholder="Nama koordinator yang mendata"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan / Aspirasi Warga</label>
+              <textarea id="input-catatan" rows="2" placeholder="Contoh: Warga RT 12 RW 03, siap membantu mobilisasi keluarga..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"></textarea>
+            </div>
+
+            <div class="pt-3 flex items-center justify-end gap-3">
+              <button type="button" onclick="resetVoterForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                Reset Form
+              </button>
+              <button type="submit" id="btn-submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center gap-2 transition">
+                <i data-lucide="save" class="w-4 h-4"></i> Simpan Data Pemilih
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: DATABASE PEMILIH ==================== -->
+      <section id="view-data" class="hidden space-y-4">
+        <div class="glass-card p-5 rounded-2xl shadow-sm">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
+            <div>
+              <h2 id="table-title" class="text-lg font-bold text-slate-800">Database Pemilih Desa Pancur</h2>
+              <p class="text-xs text-slate-500">Filter berdasarkan RW, status dukungan, atau cari nama warga.</p>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-56">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" onkeyup="filterTable()" placeholder="Cari nama, RT, koordinator..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+              <select id="filter-rw" onchange="filterTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none">
+                <option value="ALL">Semua RW (01-10)</option>
+              </select>
+              <select id="filter-status" onchange="filterTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none">
+                <option value="ALL">Semua Status</option>
+                <option value="Pasti">Pasti</option>
+                <option value="Ragu-ragu">Ragu-ragu</option>
+                <option value="Lawan">Lawan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
+                  <th class="py-3 px-4">Nama Warga</th>
+                  <th class="py-3 px-4">Wilayah (RT / RW)</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Koordinator</th>
+                  <th class="py-3 px-4">Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="voter-table-body" class="divide-y divide-slate-100 text-sm">
+                <!-- Data dirender via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB PENGATURAN ADMIN (WILAYAH, DPT & USER) ==================== -->
+      <section id="view-settings" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Kolom Kiri: Pengaturan Wilayah & DPT -->
+          <div class="lg:col-span-5 glass-card p-6 rounded-2xl shadow-sm h-fit">
+            <div class="flex items-center gap-2.5 border-b border-slate-200 pb-4 mb-5">
+              <div class="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-800">Pengaturan Wilayah & DPT</h2>
+                <p class="text-xs text-slate-500">Sesuaikan identitas desa, jumlah RT/RW, dan DPT</p>
+              </div>
+            </div>
+
+            <form id="settings-form" onsubmit="handleSaveSettings(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Desa / Kelurahan *</label>
+                <input type="text" id="set-nama-desa" required placeholder="Contoh: Desa Pancur"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kecamatan & Kabupaten *</label>
+                <input type="text" id="set-kec-kab" required placeholder="Contoh: Kec. Mayong, Kab. Jepara"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jumlah RW *</label>
+                  <input type="number" id="set-jumlah-rw" required min="1" max="100"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jumlah RT *</label>
+                  <input type="number" id="set-jumlah-rt" required min="1" max="500"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jumlah DPT (Daftar Pemilih Tetap) *</label>
+                <input type="number" id="set-jumlah-dpt" required min="1"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                <p class="text-[11px] text-slate-400 mt-1">Digunakan untuk menghitung persentase ketercapaian suara di Dashboard.</p>
+              </div>
+
+              <button type="submit" id="btn-save-settings" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                <i data-lucide="save" class="w-4 h-4"></i> Simpan Pengaturan Wilayah
+              </button>
+            </form>
+          </div>
+
+          <!-- Kolom Kanan: Manajemen User (Admin & Koordinator) -->
+          <div class="lg:col-span-7 glass-card p-6 rounded-2xl shadow-sm space-y-6">
+            <div class="flex items-center gap-2.5 border-b border-slate-200 pb-4">
+              <div class="p-2 bg-blue-100 text-blue-700 rounded-xl">
+                <i data-lucide="user-cog" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-800">Manajemen Akun Admin & Koordinator</h2>
+                <p class="text-xs text-slate-500">Tambah akun baru untuk koordinator lapangan RW/RT</p>
+              </div>
+            </div>
+
+            <!-- Form Tambah User -->
+            <form id="add-user-form" onsubmit="handleAddUser(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Tambah Pengguna Baru</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                  <input type="text" id="new-user-nama" required placeholder="Contoh: Budi Santoso"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Wilayah Tugas</label>
+                  <input type="text" id="new-user-wilayah" placeholder="Contoh: RW 03 / RT 12-15"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Username Login *</label>
+                  <input type="text" id="new-user-username" required placeholder="koor_rw03"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">PIN / Password *</label>
+                  <input type="text" id="new-user-pin" required placeholder="123456"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Peran Akses *</label>
+                  <select id="new-user-role" required
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                    <option value="Koordinator">Koordinator</option>
+                    <option value="Admin">Admin Pusat</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button type="submit" id="btn-add-user" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Tambah User
+                </button>
+              </div>
+            </form>
+
+            <!-- Daftar User Aktif -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">Daftar Akun Terdaftar</h3>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+                      <th class="py-2.5 px-3">Nama & Wilayah</th>
+                      <th class="py-2.5 px-3">Username</th>
+                      <th class="py-2.5 px-3">PIN</th>
+                      <th class="py-2.5 px-3">Peran</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-table-body" class="divide-y divide-slate-100 text-xs">
+                    <!-- Dirender via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Inisialisasi Ikon Lucide
+    lucide.createIcons();
+
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+    let currentUser = null;
+
+    // State Pengaturan Aplikasi (Default: Desa Pancur)
+    let appSettings = {
+      namaDesa: 'Desa Pancur',
+      kecKab: 'Kec. Mayong, Kab. Jepara',
+      jumlahRw: 10,
+      jumlahRt: 52,
+      jumlahDpt: 6500
+    };
+
+    // State Daftar User (Simulasi / Preview)
+    let usersList = [
+      { username: 'admin', pin: '123456', role: 'Admin', nama: 'Admin Pusat Pancur', wilayah: 'Semua RW/RT' },
+      { username: 'koor', pin: '654321', role: 'Koordinator', nama: 'Koordinator Lapangan', wilayah: 'Desa Pancur' }
+    ];
+
+    // Data Dummy Desa Pancur (10 RW & 52 RT) untuk Mode Simulasi / Preview
+    let votersData = [
+      { nama: 'H. Mustofa Kamal', kontak: '081228112233', desa: 'Desa Pancur', rw: '01', rt: '01', status: 'Pasti', relawan: 'Koor RW 01 - Hadi', catatan: 'Tokoh masyarakat RT 01 RW 01' },
+      { nama: 'Siti Zulaikha', kontak: '085740119988', desa: 'Desa Pancur', rw: '02', rt: '08', status: 'Pasti', relawan: 'Koor RW 02 - Rina', catatan: 'Keluarga besar mendukung penuh' },
+      { nama: 'Ahmad Khoirul Anam', kontak: '-', desa: 'Desa Pancur', rw: '03', rt: '15', status: 'Ragu-ragu', relawan: 'Koor RW 03 - Budi', catatan: 'Perlu silaturahmi calon kades' },
+      { nama: 'Nurul Huda', kontak: '081325667788', desa: 'Desa Pancur', rw: '05', rt: '26', status: 'Pasti', relawan: 'Koor RW 05 - Slamet', catatan: 'Siap mengawal suara RT 26' },
+      { nama: 'Bambang Sutrisno', kontak: '-', desa: 'Desa Pancur', rw: '07', rt: '37', status: 'Lawan', relawan: 'Koor RW 07 - Eko', catatan: 'Kerabat calon lain' },
+      { nama: 'Dewi Sartika', kontak: '087831224455', desa: 'Desa Pancur', rw: '10', rt: '51', status: 'Pasti', relawan: 'Koor RW 10 - Yanto', catatan: 'Kelompok PKK RT 51' }
+    ];
+
+    if (isGAS) {
+      document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+      document.getElementById('status-text').textContent = 'Terhubung Google Sheets';
+    }
+
+    // Muat pengaturan dan inisialisasi dropdown saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res) appSettings = res;
+            applySettingsToUI();
+          })
+          .getAppSettings();
+      } else {
+        applySettingsToUI();
+      }
+    });
+
+    // Terapkan Pengaturan Wilayah & DPT ke seluruh tampilan UI
+    function applySettingsToUI() {
+      const rwPad = String(appSettings.jumlahRw).padStart(2, '0');
+      const rtPad = String(appSettings.jumlahRt).padStart(2, '0');
+
+      // Update Layar Login
+      document.getElementById('login-subtitle').textContent = `${appSettings.namaDesa}, ${appSettings.kecKab}`;
+      document.getElementById('login-wilayah-badge').innerHTML = `Cakupan Wilayah: ${appSettings.jumlahRw} RW &bull; ${appSettings.jumlahRt} RT`;
+
+      // Update Header
+      document.getElementById('header-title').textContent = `SIM-PILKADES ${appSettings.namaDesa.toUpperCase()}`;
+      document.getElementById('header-subtitle').textContent = `${appSettings.kecKab} (${appSettings.jumlahRw} RW / ${appSettings.jumlahRt} RT)`;
+
+      // Update Dashboard Labels
+      document.getElementById('stat-wilayah-label').innerHTML = `<span class="text-blue-600 font-semibold">${appSettings.namaDesa}:</span> ${appSettings.jumlahRt} RT / ${appSettings.jumlahRw} RW`;
+      document.getElementById('rw-map-title').textContent = `Peta Kekuatan Per RW (${appSettings.namaDesa})`;
+      document.getElementById('rw-map-subtitle').textContent = `Rekapitulasi suara pasti vs ragu-ragu dari RW 01 hingga RW ${rwPad}`;
+      document.getElementById('strategy-badge').textContent = `Target Pemenangan ${appSettings.namaDesa}`;
+      document.getElementById('strategy-heading').textContent = `Kawal ${appSettings.jumlahRt} RT di ${appSettings.jumlahRw} RW ${appSettings.namaDesa}`;
+      document.getElementById('dpt-info-label').textContent = `Total DPT Terdaftar: ${Number(appSettings.jumlahDpt).toLocaleString('id-ID')} Pemilih`;
+      document.getElementById('strategy-footer-desa').innerHTML = `${appSettings.namaDesa} &bull; ${appSettings.kecKab}`;
+
+      // Update Form Input & Tabel
+      document.getElementById('input-form-title').textContent = `Formulir Pendataan Warga ${appSettings.namaDesa}`;
+      document.getElementById('input-form-subtitle').textContent = `Pilih RW (01-${rwPad}) dan RT (01-${rtPad}) sesuai domisili pemilih.`;
+      document.getElementById('input-desa').value = appSettings.namaDesa;
+      document.getElementById('label-input-rw').textContent = `RW (01 - ${rwPad}) *`;
+      document.getElementById('label-input-rt').textContent = `RT (01 - ${rtPad}) *`;
+      document.getElementById('table-title').textContent = `Database Pemilih ${appSettings.namaDesa}`;
+
+      // Isi Form Pengaturan Admin
+      document.getElementById('set-nama-desa').value = appSettings.namaDesa;
+      document.getElementById('set-kec-kab').value = appSettings.kecKab;
+      document.getElementById('set-jumlah-rw').value = appSettings.jumlahRw;
+      document.getElementById('set-jumlah-rt').value = appSettings.jumlahRt;
+      document.getElementById('set-jumlah-dpt').value = appSettings.jumlahDpt;
+
+      populateWilayahDropdowns();
+      renderDashboard();
+      renderTable(votersData);
+    }
+
+    function populateWilayahDropdowns() {
+      const rwSelect = document.getElementById('input-rw');
+      const filterRwSelect = document.getElementById('filter-rw');
+      const rtSelect = document.getElementById('input-rt');
+
+      rwSelect.innerHTML = '';
+      filterRwSelect.innerHTML = `<option value="ALL">Semua RW (01-${String(appSettings.jumlahRw).padStart(2, '0')})</option>`;
+      rtSelect.innerHTML = '';
+
+      // Generate RW 01 sampai jumlahRw
+      for (let i = 1; i <= Number(appSettings.jumlahRw); i++) {
+        const num = String(i).padStart(2, '0');
+        rwSelect.innerHTML += `<option value="${num}">RW ${num}</option>`;
+        filterRwSelect.innerHTML += `<option value="${num}">RW ${num}</option>`;
+      }
+
+      // Generate RT 01 sampai jumlahRt
+      for (let i = 1; i <= Number(appSettings.jumlahRt); i++) {
+        const num = String(i).padStart(2, '0');
+        rtSelect.innerHTML += `<option value="${num}">RT ${num}</option>`;
+      }
+    }
+
+    // Simpan Pengaturan Wilayah & DPT dari Tab Admin
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-settings');
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Menyimpan...`;
+      lucide.createIcons();
+
+      const updatedSettings = {
+        namaDesa: document.getElementById('set-nama-desa').value.trim(),
+        kecKab: document.getElementById('set-kec-kab').value.trim(),
+        jumlahRw: parseInt(document.getElementById('set-jumlah-rw').value, 10),
+        jumlahRt: parseInt(document.getElementById('set-jumlah-rt').value, 10),
+        jumlahDpt: parseInt(document.getElementById('set-jumlah-dpt').value, 10)
+      };
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Simpan Pengaturan Wilayah`;
+            lucide.createIcons();
+            if (res.success) {
+              appSettings = updatedSettings;
+              applySettingsToUI();
+              showToast(res.message, 'success');
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            showToast('Error: ' + err.message, 'error');
+          })
+          .saveAppSettings(updatedSettings);
+      } else {
+        setTimeout(() => {
+          appSettings = updatedSettings;
+          applySettingsToUI();
+          btn.disabled = false;
+          btn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Simpan Pengaturan Wilayah`;
+          lucide.createIcons();
+          showToast('Pengaturan desa, RT/RW, dan DPT berhasil diperbarui!', 'success');
+        }, 300);
+      }
+    }
+
+    // Muat & Render Daftar User di Pengaturan Admin
+    function loadUsersList() {
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((users) => {
+            usersList = users;
+            renderUsersTable();
+          })
+          .getUsersList();
+      } else {
+        renderUsersTable();
+      }
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = '';
+      usersList.forEach(u => {
+        const badge = u.role === 'Admin'
+          ? 'bg-purple-100 text-purple-800 border-purple-200'
+          : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-slate-800">${u.nama}</div>
+              <div class="text-[11px] text-slate-400">${u.wilayah || '-'}</div>
+            </td>
+            <td class="py-2.5 px-3 font-mono text-slate-700">${u.username}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-500">${u.pin}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badge}">${u.role}</span>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // Tambah User Baru dari Tab Pengaturan Admin
+    function handleAddUser(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-add-user');
+      btn.disabled = true;
+
+      const newUser = {
+        nama: document.getElementById('new-user-nama').value.trim(),
+        wilayah: document.getElementById('new-user-wilayah').value.trim(),
+        username: document.getElementById('new-user-username').value.trim(),
+        pin: document.getElementById('new-user-pin').value.trim(),
+        role: document.getElementById('new-user-role').value
+      };
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            if (res.success) {
+              document.getElementById('add-user-form').reset();
+              loadUsersList();
+              showToast(res.message, 'success');
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            showToast('Error: ' + err.message, 'error');
+          })
+          .addUser(newUser);
+      } else {
+        setTimeout(() => {
+          btn.disabled = false;
+          const exists = usersList.some(u => u.username.toLowerCase() === newUser.username.toLowerCase());
+          if (exists) {
+            showToast('Username sudah terdaftar! Gunakan username lain.', 'error');
+            return;
+          }
+          usersList.push(newUser);
+          document.getElementById('add-user-form').reset();
+          renderUsersTable();
+          showToast(`User "${newUser.username}" (${newUser.role}) berhasil ditambahkan!`, 'success');
+        }, 300);
+      }
+    }
+
+    // Isi otomatis hint login saat radio button peran dipilih
+    function fillDemoHint(role) {
+      const userInp = document.getElementById('login-username');
+      const pinInp = document.getElementById('login-pin');
+      if (role === 'Admin') {
+        userInp.value = 'admin';
+        pinInp.value = '123456';
+      } else {
+        userInp.value = 'koor';
+        pinInp.value = '654321';
+      }
+    }
+
+    // Proses Login Admin & Koordinator
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value;
+      const pin = document.getElementById('login-pin').value;
+      const role = document.querySelector('input[name="login-role"]:checked').value;
+      const btn = document.getElementById('btn-login');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Memverifikasi...`;
+      lucide.createIcons();
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Sistem`;
+            lucide.createIcons();
+            if (res.success) {
+              onLoginSuccess(res.user);
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Sistem`;
+            lucide.createIcons();
+            showToast('Gagal terhubung ke server: ' + err.message, 'error');
+          })
+          .verifyLogin(username, pin, role);
+      } else {
+        // Simulasi Login Preview (Mendukung user baru yang ditambahkan Admin)
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Sistem`;
+          lucide.createIcons();
+
+          const matchedUser = usersList.find(
+            u => u.username.toLowerCase() === username.trim().toLowerCase() && u.pin === pin.trim() && u.role === role
+          );
+
+          if (matchedUser) {
+            onLoginSuccess(matchedUser);
+          } else {
+            showToast('Username, PIN, atau Peran tidak sesuai!', 'error');
+          }
+        }, 400);
+      }
+    }
+
+    function onLoginSuccess(user) {
+      currentUser = user;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-wrapper').classList.remove('hidden');
+
+      document.getElementById('user-display-name').textContent = user.nama;
+      document.getElementById('user-display-role').textContent = user.role;
+
+      // Atur hak akses menu berdasarkan peran (Admin vs Koordinator)
+      const adminElements = document.querySelectorAll('.admin-only');
+      adminElements.forEach(el => {
+        if (user.role === 'Admin') {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Jika login sebagai koordinator, isi otomatis nama koordinator pada form input
+      if (user.role === 'Koordinator') {
+        document.getElementById('input-relawan').value = user.nama;
+      } else {
+        loadUsersList();
+      }
+
+      showToast(`Selamat datang, ${user.nama} (${user.role})`, 'success');
+      loadData();
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      document.getElementById('app-wrapper').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      switchTab('dashboard');
+      showToast('Anda telah keluar dari sistem.', 'success');
+    }
+
+    // Fungsi memuat data
+    function loadData() {
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((data) => {
+            votersData = data;
+            renderDashboard();
+            renderTable(votersData);
+          })
+          .withFailureHandler((err) => {
+            showToast('Gagal memuat data: ' + err.message, 'error');
+          })
+          .getVoterData();
+      } else {
+        renderDashboard();
+        renderTable(votersData);
+      }
+    }
+
+    // Navigasi antar Tab
+    function switchTab(tabName) {
+      const views = ['dashboard', 'input', 'data', 'settings'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${v}`);
+        if (btn) {
+          btn.classList.remove('bg-white', 'text-emerald-900', 'font-semibold', 'shadow-sm');
+          btn.classList.add('text-emerald-100', 'font-medium');
+        }
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-emerald-100', 'font-medium');
+        activeBtn.classList.add('bg-white', 'text-emerald-900', 'font-semibold', 'shadow-sm');
+      }
+    }
+
+    // Render Statistik & Rekap RW Dinamis
+    function renderDashboard() {
+      const total = votersData.length;
+      const pasti = votersData.filter(v => v.status === 'Pasti').length;
+      const ragu = votersData.filter(v => v.status === 'Ragu-ragu').length;
+      const uniqueRelawan = new Set(votersData.map(v => v.relawan.trim().toLowerCase())).size;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-pasti').textContent = pasti;
+      document.getElementById('stat-ragu').textContent = ragu;
+      document.getElementById('stat-relawan').textContent = uniqueRelawan;
+
+      const pctPasti = total > 0 ? Math.round((pasti / total) * 100) : 0;
+      document.getElementById('stat-pasti-pct').textContent = `${pctPasti}%`;
+
+      // Hitung persentase terhadap DPT yang diatur Admin
+      const totalDpt = Number(appSettings.jumlahDpt) || 1;
+      const dptPct = Math.min(100, ((pasti / totalDpt) * 100)).toFixed(1);
+      document.getElementById('target-pct-label').textContent = `${dptPct}% (${pasti.toLocaleString('id-ID')}/${totalDpt.toLocaleString('id-ID')})`;
+      document.getElementById('target-progress-bar').style.width = `${dptPct}%`;
+
+      // Breakdown RW 01 sampai jumlahRw
+      const breakdownContainer = document.getElementById('rw-breakdown');
+      breakdownContainer.innerHTML = '';
+
+      for (let i = 1; i <= Number(appSettings.jumlahRw); i++) {
+        const rwCode = String(i).padStart(2, '0');
+        const wargaRw = votersData.filter(v => String(v.rw).padStart(2, '0') === rwCode);
+        const dPasti = wargaRw.filter(v => v.status === 'Pasti').length;
+        const dRagu = wargaRw.filter(v => v.status === 'Ragu-ragu').length;
+        const dTotal = wargaRw.length;
+        const barWidth = dTotal > 0 ? Math.round((dPasti / dTotal) * 100) : 0;
+
+        breakdownContainer.innerHTML += `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="font-bold text-xs text-slate-800">RW ${rwCode}</span>
+              <div class="text-[11px] space-x-1.5">
+                <span class="text-emerald-700 font-bold">${dPasti} Pasti</span>
+                <span class="text-slate-300">|</span>
+                <span class="text-amber-600 font-medium">${dRagu} Ragu</span>
+                <span class="text-slate-400">(${dTotal})</span>
+              </div>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden flex">
+              <div class="bg-emerald-500 h-full transition-all duration-500" style="width: ${barWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Render Tabel Data Pemilih
+    function renderTable(data) {
+      const tbody = document.getElementById('voter-table-body');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Tidak ada data pemilih ${appSettings.namaDesa} yang ditemukan.</td></tr>`;
+        return;
+      }
+
+      data.forEach(item => {
+        let badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        if (item.status === 'Ragu-ragu') badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
+        if (item.status === 'Lawan') badgeClass = 'bg-rose-100 text-rose-800 border-rose-200';
+
+        const rtFmt = String(item.rt).padStart(2, '0');
+        const rwFmt = String(item.rw).padStart(2, '0');
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-4">
+              <div class="font-semibold text-slate-800">${item.nama}</div>
+              <div class="text-xs text-slate-400">${item.kontak || '-'}</div>
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <span class="font-bold text-slate-700">RT ${rtFmt} / RW ${rwFmt}</span>
+              <span class="block text-[11px] text-slate-400">${item.desa || appSettings.namaDesa}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+                ${item.status}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-xs font-medium text-slate-700">${item.relawan}</td>
+            <td class="py-3 px-4 text-xs text-slate-500 max-w-xs truncate">${item.catatan || '-'}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // Filter & Pencarian Tabel
+    function filterTable() {
+      const keyword = document.getElementById('search-input').value.toLowerCase();
+      const rwFilter = document.getElementById('filter-rw').value;
+      const statusFilter = document.getElementById('filter-status').value;
+
+      const filtered = votersData.filter(item => {
+        const rtStr = `rt ${String(item.rt).padStart(2, '0')}`;
+        const rwStr = `rw ${String(item.rw).padStart(2, '0')}`;
+        const matchText = item.nama.toLowerCase().includes(keyword) || 
+                          rtStr.includes(keyword) || 
+                          rwStr.includes(keyword) || 
+                          item.relawan.toLowerCase().includes(keyword);
+        const matchRw = rwFilter === 'ALL' || String(item.rw).padStart(2, '0') === rwFilter;
+        const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
+        return matchText && matchRw && matchStatus;
+      });
+
+      renderTable(filtered);
+    }
+
+    function resetVoterForm() {
+      document.getElementById('voter-form').reset();
+      if (currentUser && currentUser.role === 'Koordinator') {
+        document.getElementById('input-relawan').value = currentUser.nama;
+      }
+    }
+
+    // Simpan Data Baru
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Menyimpan...`;
+      lucide.createIcons();
+
+      const newEntry = {
+        nama: document.getElementById('input-nama').value,
+        kontak: document.getElementById('input-kontak').value,
+        desa: appSettings.namaDesa,
+        rw: document.getElementById('input-rw').value,
+        rt: document.getElementById('input-rt').value,
+        status: document.getElementById('input-status').value,
+        relawan: document.getElementById('input-relawan').value,
+        catatan: document.getElementById('input-catatan').value
+      };
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Simpan Data Pemilih`;
+            lucide.createIcons();
+            if (res.success) {
+              showToast(res.message, 'success');
+              resetVoterForm();
+              loadData();
+              switchTab('dashboard');
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            showToast('Terjadi kesalahan: ' + err.message, 'error');
+          })
+          .addVoterData(newEntry);
+      } else {
+        setTimeout(() => {
+          votersData.unshift(newEntry);
+          btn.disabled = false;
+          btn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Simpan Data Pemilih`;
+          lucide.createIcons();
+          resetVoterForm();
+          renderDashboard();
+          renderTable(votersData);
+          showToast(`Simulasi: Data warga ${appSettings.namaDesa} berhasil ditambahkan!`, 'success');
+          switchTab('dashboard');
+        }, 400);
+      }
+    }
+
+    // Notifikasi Toast
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      if (type === 'error') {
+        iconEl.setAttribute('data-lucide', 'alert-circle');
+        iconEl.className = 'w-5 h-5 text-rose-400';
+      } else {
+        iconEl.setAttribute('data-lucide', 'check-circle');
+        iconEl.className = 'w-5 h-5 text-emerald-400';
+      }
+      lucide.createIcons();
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
